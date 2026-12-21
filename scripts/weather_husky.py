@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch real-time Beijing weather via Open-Meteo (no API key) and render weather.svg + husky-outfit.svg."""
+"""Fetch real-time Beijing weather via Open-Meteo and render weather.svg + studio-illustrated husky-outfit.svg."""
 
 from __future__ import annotations
 
+import base64
 import json
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -11,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+MASCOT_DIR = ASSETS / "mascot"
 CONFIG = json.loads((ROOT / "data" / "config.json").read_text(encoding="utf-8"))
 
 WMO_MAP = {
@@ -35,6 +37,12 @@ WMO_MAP = {
 }
 
 
+def img_data_uri(filename: str) -> str:
+    raw = (MASCOT_DIR / filename).read_bytes()
+    b64 = base64.b64encode(raw).decode("ascii")
+    return f"data:image/jpeg;base64,{b64}"
+
+
 def fetch_beijing_weather() -> dict:
     lat = CONFIG["latitude"]
     lon = CONFIG["longitude"]
@@ -57,7 +65,7 @@ def fetch_beijing_weather() -> dict:
         }
     except Exception as exc:
         print(f"Weather fetch fallback triggered: {exc}")
-        return {"temp": 2, "feels": -1, "humidity": 35, "wind": 10.0, "code": 0}
+        return {"temp": 0, "feels": -3, "humidity": 35, "wind": 10.0, "code": 0}
 
 
 def weather_icon_svg(mood: str) -> str:
@@ -119,141 +127,70 @@ def build_weather_svg(w: dict, now_str: str) -> str:
 def choose_outfit(w: dict) -> tuple[str, str, str, str]:
     _, _, mood = WMO_MAP.get(w["code"], ("Clear Sky", "晴朗", "sunny"))
     temp = w["temp"]
-    wind = w["wind"]
-    if mood == "snow":
-        return (
-            "snow",
-            "Snow Beanie + Scarf",
-            "雪地毛线帽 + 红围巾",
-            "Snow in Beijing! Huskie refuses to go in.",
-        )
     if mood == "rain":
         return (
-            "rain",
-            "Yellow Raincoat + Umbrella",
-            "小黄雨衣 + 防风伞",
+            "husky-rain.jpg",
+            "Yellow Raincoat",
+            "防雨小黄雨衣",
             "Rainy day. Staying dry & shipping AI.",
         )
-    if temp <= 6:
+    if mood == "snow":
         return (
-            "cold",
+            "husky-winter.jpg",
+            "Snow Scarf + Earmuffs",
+            "雪地红围巾 + 护耳罩",
+            "Snow in Beijing! Huskie refuses to go in.",
+        )
+    if temp <= 8:
+        return (
+            "husky-winter.jpg",
             "Winter Scarf + Earmuffs",
             "暖冬红围巾 + 护耳罩",
             "Beijing winter! Husky native mode ON.",
         )
-    if wind >= 24:
-        return (
-            "windy",
-            "Cyber Aviator Goggles",
-            "防风护目镜 + 酷炫围巾",
-            "Beijing wind! Goggles & 3D shaders on.",
-        )
-    if temp >= 25 and mood == "sunny":
-        return (
-            "sunny",
-            "Neon Cyber Shades",
-            "赛博墨镜 + 冰美式",
-            "Sunny day! Shades on, shipping code.",
-        )
     return (
-        "hoodie",
-        "Dev Hoodie + Iced Coffee",
-        "极客卫衣 + 提神咖啡",
+        "husky-happy.jpg",
+        "Cyber Headphones Mode",
+        "赛博监听耳机 + 满血写码",
         "Great coding weather. Huskie approves!",
     )
 
 
-def outfit_accessories_svg(style: str) -> str:
-    if style == "cold":
-        return """
-        <!-- Warm Winter Scarf -->
-        <path d="M22,74 Q50,86 78,74 L80,86 Q50,96 20,86 Z" fill="#ef4444"/>
-        <rect x="58" y="80" width="13" height="24" rx="4" fill="#dc2626"/>
-        <line x1="28" y1="81" x2="72" y2="81" stroke="#fca5a5" stroke-width="2" stroke-dasharray="6,4"/>
-        <!-- Fluffy Earmuffs -->
-        <path d="M17,44 Q50,10 83,44" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
-        <ellipse cx="16" cy="48" rx="6" ry="9" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"/>
-        <ellipse cx="84" cy="48" rx="6" ry="9" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"/>
-        """
-    if style == "snow":
-        return """
-        <!-- Winter Beanie -->
-        <path d="M24,30 Q50,6 76,30 Z" fill="#3b82f6"/>
-        <rect x="22" y="26" width="56" height="8" rx="4" fill="#e2e8f0"/>
-        <circle cx="50" cy="11" r="6" fill="#f8fafc"/>
-        <!-- Scarf -->
-        <path d="M24,74 Q50,85 76,74 L78,85 Q50,94 22,85 Z" fill="#ef4444"/>
-        <!-- Snowflakes -->
-        <circle cx="10" cy="24" r="2.2" fill="#e0f2fe"/><circle cx="92" cy="30" r="2.5" fill="#e0f2fe"/>
-        """
-    if style == "rain":
-        return """
-        <!-- Yellow Raincoat -->
-        <path d="M20,76 Q50,88 80,76 L86,104 L14,104 Z" fill="#facc15"/>
-        <line x1="50" y1="82" x2="50" y2="104" stroke="#ca8a04" stroke-width="2"/>
-        <!-- Mini Umbrella -->
-        <path d="M74,40 Q88,20 102,40 Z" fill="#38bdf8"/>
-        <line x1="88" y1="40" x2="88" y2="74" stroke="#cbd5e1" stroke-width="2"/>
-        """
-    if style in ("sunny", "windy"):
-        return """
-        <!-- Neon Cyber Sunglasses / Goggles -->
-        <rect x="26" y="42" width="20" height="12" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-        <rect x="54" y="42" width="20" height="12" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-        <line x1="46" y1="47" x2="54" y2="47" stroke="#38bdf8" stroke-width="2"/>
-        <line x1="30" y1="46" x2="36" y2="46" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="58" y1="46" x2="64" y2="46" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M24,76 Q50,86 76,76" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round"/>
-        """
-    return """
-    <!-- Dev Hoodie -->
-    <path d="M20,76 Q50,88 80,76 L86,104 L14,104 Z" fill="#312e81"/>
-    <line x1="44" y1="82" x2="44" y2="96" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-    <line x1="56" y1="82" x2="56" y2="96" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-    """
-
-
 def build_husky_outfit_svg(w: dict) -> str:
-    style, outfit_en, outfit_zh, quote = choose_outfit(w)
-    acc = outfit_accessories_svg(style)
+    img_file, outfit_en, outfit_zh, quote = choose_outfit(w)
+    mascot_uri = img_data_uri(img_file)
     mascot_en = escape(CONFIG["mascot_en"])
     mascot_zh = escape(CONFIG["mascot_zh"])
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="420" height="156" viewBox="0 0 420 156" role="img" aria-label="{mascot_en} Outfit of the Day">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="156" viewBox="0 0 420 156" role="img" aria-label="{mascot_en} Outfit of the Day">
   <defs>
     <linearGradient id="hBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#111827"/>
       <stop offset="100%" stop-color="#18122b"/>
     </linearGradient>
+    <linearGradient id="hRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <clipPath id="outfitAvatarClip">
+      <rect x="0" y="0" width="112" height="112" rx="14"/>
+    </clipPath>
   </defs>
-  <rect x="1" y="1" width="418" height="154" rx="14" fill="url(#hBg)" stroke="#a855f7" stroke-opacity="0.38" stroke-width="1.3"/>
+  <rect x="1" y="1" width="418" height="154" rx="14" fill="url(#hBg)" stroke="#a855f7" stroke-opacity="0.4" stroke-width="1.3"/>
 
-  <!-- Left: Dynamic Huskie Character -->
-  <g transform="translate(18, 24)">
-    <rect x="0" y="0" width="104" height="108" rx="12" fill="#090d1a" stroke="#1e293b"/>
-    <!-- Husky base -->
-    <polygon points="20,34 26,8 40,26" fill="#1e293b"/>
-    <polygon points="24,30 28,15 36,26" fill="#cbd5e1"/>
-    <polygon points="60,26 74,8 80,34" fill="#1e293b"/>
-    <polygon points="64,26 72,15 76,30" fill="#cbd5e1"/>
-    <ellipse cx="50" cy="49" rx="31" ry="26" fill="#1e293b"/>
-    <path d="M24,52 Q26,35 39,40 Q47,43 50,35 Q53,43 61,40 Q74,35 76,52 Q74,73 50,74 Q26,73 24,52 Z" fill="#f8fafc"/>
-    <circle cx="38" cy="48" r="4" fill="#38bdf8"/><circle cx="38" cy="48" r="1.7" fill="#0f172a"/><circle cx="39.2" cy="46.8" r="1" fill="#ffffff"/>
-    <circle cx="62" cy="48" r="4" fill="#38bdf8"/><circle cx="62" cy="48" r="1.7" fill="#0f172a"/><circle cx="63.2" cy="46.8" r="1" fill="#ffffff"/>
-    <ellipse cx="50" cy="57" rx="5" ry="3.6" fill="#0f172a"/>
-    <path d="M44,63 Q50,68 56,63" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M47,65 Q50,72 53,65 Z" fill="#fb7185"/>
-    <path d="M22,74 Q50,84 78,74 L82,104 L18,104 Z" fill="#e2e8f0"/>
-    {acc}
+  <!-- Left: Studio Pixar-3D Dynamic Huskie Outfit -->
+  <g transform="translate(16, 22)">
+    <image x="0" y="0" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#outfitAvatarClip)" href="{mascot_uri}" xlink:href="{mascot_uri}"/>
+    <rect x="0" y="0" width="112" height="112" rx="14" fill="none" stroke="url(#hRing)" stroke-width="1.8"/>
   </g>
 
   <!-- Right: Outfit Info -->
-  <text x="140" y="34" font-family="'Fira Code', Consolas, monospace" font-size="11" font-weight="700" fill="#c084fc" letter-spacing="0.8">{mascot_en.upper()} ({mascot_zh}) · OUTFIT OF THE DAY</text>
-  <text x="140" y="64" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800" fill="#f8fafc">{escape(outfit_en)}</text>
-  <text x="140" y="85" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#cbd5e1">{escape(outfit_zh)}</text>
+  <text x="142" y="34" font-family="'Fira Code', Consolas, monospace" font-size="10.8" font-weight="700" fill="#c084fc" letter-spacing="0.7">{mascot_en.upper()} ({mascot_zh}) · OUTFIT OF THE DAY</text>
+  <text x="142" y="64" font-family="'Segoe UI', sans-serif" font-size="16.5" font-weight="800" fill="#f8fafc">{escape(outfit_en)}</text>
+  <text x="142" y="85" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#cbd5e1">{escape(outfit_zh)}</text>
 
-  <rect x="138" y="100" width="264" height="36" rx="8" fill="#090d1a" stroke="#334155"/>
-  <text x="150" y="122" font-family="'Fira Code', 'Segoe UI', monospace" font-size="9.8" fill="#94a3b8">"{escape(quote)}"</text>
+  <rect x="142" y="100" width="260" height="36" rx="8" fill="#090d1a" stroke="#334155"/>
+  <text x="152" y="122" font-family="'Fira Code', 'Segoe UI', monospace" font-size="9.6" fill="#94a3b8">"{escape(quote)}"</text>
 </svg>
 '''
 
@@ -265,7 +202,7 @@ def main() -> None:
     weather = fetch_beijing_weather()
     (ASSETS / "weather.svg").write_text(build_weather_svg(weather, now_str), encoding="utf-8")
     (ASSETS / "husky-outfit.svg").write_text(build_husky_outfit_svg(weather), encoding="utf-8")
-    print(f"Generated weather.svg & husky-outfit.svg for Beijing ({weather['temp']}C)")
+    print(f"Generated weather.svg & studio husky-outfit.svg for Beijing ({weather['temp']}C)")
 
 
 if __name__ == "__main__":
