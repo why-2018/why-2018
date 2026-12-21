@@ -1,0 +1,59 @@
+name: Tic-Tac-Toe Engine
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  move:
+    if: startsWith(github.event.issue.title, 'ttt:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply move and update READMEs
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: python scripts/tictactoe.py --reply-file ttt_reply.txt
+
+      - name: Commit board update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ttt_state.json README.md README.zh-CN.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ttt): move by @${{ github.event.issue.user.login }}"
+            git push
+          fi
+
+      - name: Reply and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const reply = fs.existsSync('ttt_reply.txt')
+              ? fs.readFileSync('ttt_reply.txt', 'utf8').trim()
+              : 'Move processed!';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: reply,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+            });

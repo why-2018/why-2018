@@ -1,0 +1,67 @@
+name: Feed Huskie & Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  feed:
+    if: >
+      startsWith(github.event.issue.title, 'treat:') ||
+      startsWith(github.event.issue.title, 'feed:') ||
+      startsWith(github.event.issue.title, 'coffee:') ||
+      startsWith(github.event.issue.title, 'guestbook:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Process treat or guestbook entry
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/feed_husky.py --reply-file reply.txt
+          python scripts/telemetry_cards.py
+
+      - name: Commit updated state and SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/husky_state.json assets/husky-treats.svg assets/scoreboard.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(husky): treat from @${{ github.event.issue.user.login }}"
+            git push
+          fi
+
+      - name: Reply and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const reply = fs.existsSync('reply.txt')
+              ? fs.readFileSync('reply.txt', 'utf8').trim()
+              : '🦴 Woof! Thanks for visiting Howard & Huskie!';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: reply,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+            });

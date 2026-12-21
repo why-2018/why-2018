@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="278" viewBox="0 0 860 278" role="img" aria-label="Howard Wang 3D and AI Lab Control Deck">
+  <defs>
+    <linearGradient id="deckBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="100%" stop-color="#10182b"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="858" height="276" rx="14" fill="url(#deckBg)" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.3"/>
+  <text x="24" y="32" font-family="'Fira Code', Consolas, 'PingFang SC', monospace" font-size="12.5" font-weight="700" fill="#7dd3fc" letter-spacing="0.8">🚀 HOWARD'S 3D × AI LAB DECK  ·  开源代表作与孵化雷达</text>
+  <text x="836" y="32" text-anchor="end" font-family="'Fira Code', Consolas, monospace" font-size="10.5" fill="#64748b">LIVE SYNC · GITHUB ACTIONS</text>
+  <line x1="22" y1="42" x2="838" y2="42" stroke="#1e293b" stroke-width="1"/>
+  
+    <g transform="translate(22, 54)">
+      <rect x="0" y="0" width="396" height="94" rx="11" fill="#0d1426" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="0" y="14" width="3.5" height="66" rx="2" fill="#38bdf8"/>
+      <text x="16" y="26" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700" fill="#f8fafc">why-2018/skills</text>
+      <rect x="256" y="10" width="126" height="20" rx="10" fill="#052e16" stroke="#4ade80" stroke-opacity="0.45"/>
+      <text x="319" y="24" text-anchor="middle" font-family="'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" fill="#4ade80">LIVE · OPEN SOURCE</text>
+      <text x="16" y="47" font-family="'Fira Code', Consolas, monospace" font-size="10.8" fill="#38bdf8">161 AI Agent Skills · 2 Forks</text>
+      <text x="16" y="66" font-family="'Segoe UI', sans-serif" font-size="11.2" fill="#cbd5e1">Frontend (57) · Red-Team (102) · UI (2)</text>
+      <text x="16" y="83" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#94a3b8">Battle-tested Agent Skills for real engineering.</text>
+    </g>
+    <g transform="translate(442, 54)">
+      <rect x="0" y="0" width="396" height="94" rx="11" fill="#0d1426" stroke="#818cf8" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="0" y="14" width="3.5" height="66" rx="2" fill="#818cf8"/>
+      <text x="16" y="26" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700" fill="#f8fafc">3D-AI-Studio</text>
+      <rect x="256" y="10" width="126" height="20" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-opacity="0.45"/>
+      <text x="319" y="24" text-anchor="middle" font-family="'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" fill="#818cf8">INCUBATING</text>
+      <text x="16" y="47" font-family="'Fira Code', Consolas, monospace" font-size="10.8" fill="#818cf8">Three.js + LLM</text>
+      <text x="16" y="66" font-family="'Segoe UI', sans-serif" font-size="11.2" fill="#cbd5e1">Natural-language driven 3D scene &amp; shader builder</text>
+      <text x="16" y="83" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#94a3b8">自然语言驱动的 3D 场景与着色器构建工具</text>
+    </g>
+    <g transform="translate(22, 162)">
+      <rect x="0" y="0" width="396" height="94" rx="11" fill="#0d1426" stroke="#f472b6" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="0" y="14" width="3.5" height="66" rx="2" fill="#f472b6"/>
+      <text x="16" y="26" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700" fill="#f8fafc">WebGL-CyberVis</text>
+      <rect x="256" y="10" width="126" height="20" rx="10" fill="#1e1b4b" stroke="#f472b6" stroke-opacity="0.45"/>
+      <text x="319" y="24" text-anchor="middle" font-family="'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" fill="#f472b6">POLISHING</text>
+      <text x="16" y="47" font-family="'Fira Code', Consolas, monospace" font-size="10.8" fill="#f472b6">3D Security Vis</text>
+      <text x="16" y="66" font-family="'Segoe UI', sans-serif" font-size="11.2" fill="#cbd5e1">Interactive 3D attack/defense topology &amp; particle kit</text>
+      <text x="16" y="83" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#94a3b8">Three.js 3D 攻防态势与粒子动效可视化套件</text>
+    </g>
+    <g transform="translate(442, 162)">
+      <rect x="0" y="0" width="396" height="94" rx="11" fill="#0d1426" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.2"/>
+      <rect x="0" y="14" width="3.5" height="66" rx="2" fill="#fbbf24"/>
+      <text x="16" y="26" font-family="'Fira Code', Consolas, monospace" font-size="13.5" font-weight="700" fill="#f8fafc">AI-FullStack-Kit</text>
+      <rect x="256" y="10" width="126" height="20" rx="10" fill="#1e1b4b" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="319" y="24" text-anchor="middle" font-family="'Fira Code', Consolas, monospace" font-size="9.5" font-weight="700" fill="#fbbf24">BUILDING</text>
+      <text x="16" y="47" font-family="'Fira Code', Consolas, monospace" font-size="10.8" fill="#fbbf24">Agent / RAG</text>
+      <text x="16" y="66" font-family="'Segoe UI', sans-serif" font-size="11.2" fill="#cbd5e1">Production LLM streaming, RAG &amp; Agent Skills starter</text>
+      <text x="16" y="83" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#94a3b8">生产级 LLM 流式交互、RAG 与 Agent Skills 脚手架</text>
+    </g>
+</svg>

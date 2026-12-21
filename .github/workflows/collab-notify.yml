@@ -1,0 +1,34 @@
+name: Collaboration Inquiry Auto-Responder
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  acknowledge:
+    if: startsWith(github.event.issue.title, 'collab:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome client inquiry
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: [
+                `Hi @${context.payload.issue.user.login}! Thanks for reaching out to **Howard Wang (王浩)**! 🚀`,
+                '',
+                'Your collaboration inquiry has been received and I will reply shortly (usually within 24h, Beijing Time UTC+8).',
+                '',
+                'For faster / private communication:',
+                '- 📧 Email: `745928730@qq.com`',
+                '- 💬 WeChat Official Account: **浩的技术进化论** (message me directly)',
+                '',
+                '*— Auto-replied by Huskie (哈总) 🐾*'
+              ].join('\n'),
+            });

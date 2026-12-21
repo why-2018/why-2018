@@ -1,0 +1,10 @@
+{
+  "game_number": 1,
+  "board": ["", "", "", "", "X", "", "", "", ""],
+  "turn": "O",
+  "last_player": "why-2018",
+  "last_move": "B2",
+  "last_symbol": "X",
+  "wins": {},
+  "draws": 0
+}

@@ -1,0 +1,41 @@
+{
+  "github_username": "why-2018",
+  "english_name": "Howard Wang",
+  "chinese_name": "王浩",
+  "mascot_en": "Huskie",
+  "mascot_zh": "哈总",
+  "city_en": "Beijing",
+  "city_zh": "北京",
+  "latitude": 39.9042,
+  "longitude": 116.4074,
+  "timezone_offset": 8,
+  "email": "745928730@qq.com",
+  "csdn_username": "wanghaoyingand",
+  "csdn_rss": "https://blog.csdn.net/wanghaoyingand/rss/list",
+  "csdn_url": "https://blog.csdn.net/wanghaoyingand?type=blog",
+  "wechat_oa": "浩的技术进化论",
+  "skills_repo": "why-2018/skills",
+  "upcoming_lab": [
+    {
+      "name": "3D-AI-Studio",
+      "tag": "Three.js + LLM",
+      "status": "INCUBATING",
+      "desc_en": "Natural-language driven 3D scene & shader builder",
+      "desc_zh": "自然语言驱动的 3D 场景与着色器构建工具"
+    },
+    {
+      "name": "WebGL-CyberVis",
+      "tag": "3D Security Vis",
+      "status": "POLISHING",
+      "desc_en": "Interactive 3D attack/defense topology & particle kit",
+      "desc_zh": "Three.js 3D 攻防态势与粒子动效可视化套件"
+    },
+    {
+      "name": "AI-FullStack-Kit",
+      "tag": "Agent / RAG",
+      "status": "BUILDING",
+      "desc_en": "Production LLM streaming, RAG & Agent Skills starter",
+      "desc_zh": "生产级 LLM 流式交互、RAG 与 Agent Skills 脚手架"
+    }
+  ]
+}
