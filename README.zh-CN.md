@@ -96,12 +96,12 @@
 ![RAG](https://img.shields.io/badge/RAG_检索增强-1e1b4b?style=for-the-badge&logo=langchain&logoColor=a855f7)
 ![Agent Skills](https://img.shields.io/badge/AI_Agent_Skills_161+-312e81?style=for-the-badge&logo=anthropic&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch_&_LoRA-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch_%26_LoRA-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 #### 🌐 3D 可视化与前端专家（王牌领域）
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
-![WebGL](https://img.shields.io/badge/WebGL_&_Shaders-990000?style=for-the-badge&logo=webgl&logoColor=white)
+![WebGL](https://img.shields.io/badge/WebGL_%26_Shaders-990000?style=for-the-badge&logo=webgl&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vue.js](https://img.shields.io/badge/Vue_3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)

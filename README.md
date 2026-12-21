@@ -3,7 +3,7 @@
 <!-- Language Switcher & Quick CTAs -->
 [![English](https://img.shields.io/badge/🌐_English-Active-38bdf8?style=for-the-badge)](README.md)
 [![简体中文](https://img.shields.io/badge/🇨🇳_简体中文-切换中文主页-1e293b?style=for-the-badge)](README.zh-CN.md)
-[![Work With Me](https://img.shields.io/badge/💼_Work_With_Me-Open_for_Collabs-22c55e?style=for-the-badge)](#-work-with-me--collaboration)
+[![Work With Me](https://img.shields.io/badge/💼_Work_With_Me-Open_for_Collabs-22c55e?style=for-the-badge)](#-work-with-me--collaboration--services)
 [![CSDN Blog](https://img.shields.io/badge/📝_CSDN_Blog-wanghaoyingand-fc5531?style=for-the-badge)](https://blog.csdn.net/wanghaoyingand?type=blog)
 [![Email](https://img.shields.io/badge/📧_Email-745928730@qq.com-818cf8?style=for-the-badge)](mailto:745928730@qq.com)
 
@@ -92,16 +92,16 @@ I share deep-dive engineering posts on **[CSDN Blog](https://blog.csdn.net/wangh
 ## 🛠️ Tech Stack & Superpowers
 
 #### 🤖 AI Full-Stack & Agent Engineering
-![LLM Apps](https://img.shields.io/badge/LLM_Apps_&_Streaming-0f172a?style=for-the-badge&logo=openai&logoColor=38bdf8)
+![LLM Apps](https://img.shields.io/badge/LLM_Apps_%26_Streaming-0f172a?style=for-the-badge&logo=openai&logoColor=38bdf8)
 ![RAG](https://img.shields.io/badge/RAG_Pipelines-1e1b4b?style=for-the-badge&logo=langchain&logoColor=a855f7)
 ![Agent Skills](https://img.shields.io/badge/AI_Agent_Skills_161+-312e81?style=for-the-badge&logo=anthropic&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch_&_LoRA-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch_%26_LoRA-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 #### 🌐 3D Visualization & Frontend Expertise (Signature Edge)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
-![WebGL](https://img.shields.io/badge/WebGL_&_Shaders-990000?style=for-the-badge&logo=webgl&logoColor=white)
+![WebGL](https://img.shields.io/badge/WebGL_%26_Shaders-990000?style=for-the-badge&logo=webgl&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vue.js](https://img.shields.io/badge/Vue_3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
@@ -116,7 +116,7 @@ I share deep-dive engineering posts on **[CSDN Blog](https://blog.csdn.net/wangh
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Red Team](https://img.shields.io/badge/AppSec_&_Red_Team-991b1b?style=for-the-badge&logo=kalilinux&logoColor=white)
+![Red Team](https://img.shields.io/badge/AppSec_%26_Red_Team-991b1b?style=for-the-badge&logo=kalilinux&logoColor=white)
 
 ---
 
@@ -137,7 +137,7 @@ Huskie (哈总) keeps my servers warm in Beijing and demands crunchy bones in re
 
   <br/><br/>
 
-  [![Feed Bone](https://img.shields.io/badge/🦴_Feed_Huskie_a_Bone-Click_&_Submit-fbbf24?style=for-the-badge)](https://github.com/why-2018/why-2018/issues/new?title=treat%3A%20%F0%9F%A6%B4%20Here%20is%20a%20bone%20for%20Huskie!&body=Leave%20an%20optional%20note%20for%20the%20guestbook!)
+  [![Feed Bone](https://img.shields.io/badge/🦴_Feed_Huskie_a_Bone-Click_%26_Submit-fbbf24?style=for-the-badge)](https://github.com/why-2018/why-2018/issues/new?title=treat%3A%20%F0%9F%A6%B4%20Here%20is%20a%20bone%20for%20Huskie!&body=Leave%20an%20optional%20note%20for%20the%20guestbook!)
   [![Buy Coffee](https://img.shields.io/badge/☕_Send_Virtual_Coffee-Boost_Howard-38bdf8?style=for-the-badge)](https://github.com/why-2018/why-2018/issues/new?title=coffee%3A%20%E2%98%95%20Keep%20shipping%20awesome%203D%20%26%20AI%20stuff!&body=Optional%20hello%20for%20the%20guestbook!)
   [![Sign Guestbook](https://img.shields.io/badge/💬_Sign_Guestbook-Say_Hi!-a855f7?style=for-the-badge)](https://github.com/why-2018/why-2018/issues/new?title=guestbook%3A%20Hello%20from%20GitHub!&body=Drop%20a%20short%20message%20to%20appear%20on%20the%20wall!)
 </div>
