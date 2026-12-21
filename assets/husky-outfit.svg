@@ -40,6 +40,6 @@
   <text x="140" y="64" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800" fill="#f8fafc">Winter Scarf + Earmuffs</text>
   <text x="140" y="85" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#cbd5e1">暖冬红围巾 + 护耳罩</text>
 
-  <rect x="140" y="100" width="260" height="36" rx="8" fill="#090d1a" stroke="#334155"/>
-  <text x="150" y="122" font-family="'Segoe UI', sans-serif" font-size="10.8" fill="#94a3b8">"Beijing winter mode! Husky native habitat activated."</text>
+  <rect x="138" y="100" width="264" height="36" rx="8" fill="#090d1a" stroke="#334155"/>
+  <text x="150" y="122" font-family="'Fira Code', 'Segoe UI', monospace" font-size="9.8" fill="#94a3b8">"Beijing winter! Husky native mode ON."</text>
 </svg>

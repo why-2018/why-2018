@@ -148,7 +148,7 @@
 
 点击任意空白 `⬜` 格子会打开预填好的 Issue，点 **Submit** 后棋盘自动更新！规则：不能连续落子两步，赢下对局即可把你的 GitHub ID 刻进名人堂！
 
-<img align="right" src="https://komarev.com/ghpvc/?username=why-2018&label=主页访问&color=38bdf8&style=flat-square" alt="Profile views" />
+<img align="right" src="https://komarev.com/ghpvc/?username=why-2018&label=Profile%20Views&color=38bdf8&style=flat-square" alt="Profile views" />
 
 <!-- TTT:START -->
 

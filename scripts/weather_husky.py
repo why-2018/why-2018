@@ -125,41 +125,41 @@ def choose_outfit(w: dict) -> tuple[str, str, str, str]:
             "snow",
             "Snow Beanie + Scarf",
             "雪地毛线帽 + 红围巾",
-            "Snow in Beijing! Huskie refuses to come inside.",
+            "Snow in Beijing! Huskie refuses to go in.",
         )
     if mood == "rain":
         return (
             "rain",
             "Yellow Raincoat + Umbrella",
             "小黄雨衣 + 防风伞",
-            "Rainy day. Staying dry & shipping AI workflows.",
+            "Rainy day. Staying dry & shipping AI.",
         )
     if temp <= 6:
         return (
             "cold",
             "Winter Scarf + Earmuffs",
             "暖冬红围巾 + 护耳罩",
-            "Beijing winter mode! Husky native habitat activated.",
+            "Beijing winter! Husky native mode ON.",
         )
     if wind >= 24:
         return (
             "windy",
             "Cyber Aviator Goggles",
             "防风护目镜 + 酷炫围巾",
-            "Classic Beijing wind! Goggles locked, 3D shaders on.",
+            "Beijing wind! Goggles & 3D shaders on.",
         )
     if temp >= 25 and mood == "sunny":
         return (
             "sunny",
             "Neon Cyber Shades",
             "赛博墨镜 + 冰美式",
-            "Bright sun! Shades on, AC blasting, shipping code.",
+            "Sunny day! Shades on, shipping code.",
         )
     return (
         "hoodie",
         "Dev Hoodie + Iced Coffee",
         "极客卫衣 + 提神咖啡",
-        "Perfect coding weather. Huskie approves this PR.",
+        "Great coding weather. Huskie approves!",
     )
 
 
@@ -252,8 +252,8 @@ def build_husky_outfit_svg(w: dict) -> str:
   <text x="140" y="64" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800" fill="#f8fafc">{escape(outfit_en)}</text>
   <text x="140" y="85" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#cbd5e1">{escape(outfit_zh)}</text>
 
-  <rect x="140" y="100" width="260" height="36" rx="8" fill="#090d1a" stroke="#334155"/>
-  <text x="150" y="122" font-family="'Segoe UI', sans-serif" font-size="10.8" fill="#94a3b8">"{escape(quote)}"</text>
+  <rect x="138" y="100" width="264" height="36" rx="8" fill="#090d1a" stroke="#334155"/>
+  <text x="150" y="122" font-family="'Fira Code', 'Segoe UI', monospace" font-size="9.8" fill="#94a3b8">"{escape(quote)}"</text>
 </svg>
 '''
 
