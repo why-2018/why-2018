@@ -79,12 +79,12 @@ I share deep-dive engineering posts on **[CSDN Blog](https://blog.csdn.net/wangh
 <!-- CSDN:START -->
 | Date | Latest Technical Deep-Dives (CSDN · Auto-Synced) |
 | :--- | :--- |
+| `2026-12-24` | [【从0开始手把手带你学three.js】之 蜂巢网格与自定义几何体](https://blog.csdn.net/wanghaoyingand/article/details/173002464) |
 | `2026-11-16` | [Electron 白屏问题排查及解决记录](https://blog.csdn.net/wanghaoyingand/article/details/170852938) |
 | `2026-10-24` | [【从0开始手把手带你学three.js】之 射线检测与交互系统](https://blog.csdn.net/wanghaoyingand/article/details/158924953) |
 | `2026-10-16` | [项目部署好了，怎么绑定域名？](https://blog.csdn.net/wanghaoyingand/article/details/168136472) |
 | `2026-09-16` | [手把手教你GitHub Actions 多平台打包：推送代码，自动生成安装包](https://blog.csdn.net/wanghaoyingand/article/details/165324435) |
 | `2026-09-01` | [【2026】73道Redis 常见面试题与参考答案](https://blog.csdn.net/wanghaoyingand/article/details/164259363) |
-| `2026-08-28` | [基于threejs的攻击和防护效果思路总结](https://blog.csdn.net/wanghaoyingand/article/details/164144792) |
 <!-- CSDN:END -->
 
 ---
